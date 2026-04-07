@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zorvyn fintech Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">Zorvyn<span>fintech</span></div>
+
+    <div class="nav-label">Main</div>
+    <a class="nav-item active"><span class="nav-icon">🏠</span> Dashboard</a>
+    <a class="nav-item"><span class="nav-icon">📈</span> Analytics</a>
+    <a class="nav-item"><span class="nav-icon">💳</span> Accounts</a>
+    <a class="nav-item"><span class="nav-icon">💸</span> Transactions</a>
+
+    <div class="nav-label">Other</div>
+    <a class="nav-item"><span class="nav-icon">📅</span> Budgets</a>
+    <a class="nav-item"><span class="nav-icon">⚙️</span> Settings</a>
+
+    <div class="sidebar-footer">
+      <div class="avatar-row">
+        <img class="avatar" src="photo.JPEG" alt="Profile">
+        <div>
+          <div class="avatar-name">Siphephelo Ntuli</div>
+          <div class="avatar-role" id="role-label">Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Page header with role switcher -->
+    <div class="page-header">
+      <div>
+        <div class="page-title">Finance Dashboard UI</div>
+        <div class="page-sub"> Zorvyn fintech financial overview</div>
+      </div>
+      <div class="header-right">
+        <div class="role-switcher">
+          <span class="role-label-text">Role:</span>
+          <select id="role-select" onchange="switchRole(this.value)">
+            <option value="admin">Admin</option>
+            <option value="viewer">Viewer</option>
+          </select>
+        </div>
+        <div class="date-badge">April 2026</div>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="card-container">
+      <div class="summary-card blue">
+        <div class="card-label">Total Balance</div>
+        <div class="card-value">R124,500</div>
+        <span class="card-trend positive">▲ +15% this month</span>
+      </div>
+      <div class="summary-card green">
+        <div class="card-label">Income</div>
+        <div class="card-value">R56,300</div>
+        <span class="card-trend positive">▲ +10% this month</span>
+      </div>
+      <div class="summary-card red">
+        <div class="card-label">Expenses</div>
+        <div class="card-value">R21,800</div>
+        <span class="card-trend negative">▼ -4% this month</span>
+      </div>
+    </div>
+
+    <!-- INSIGHTS SECTION -->
+    <div class="insights-section">
+      <div class="panel-title">Insights <span>This month</span></div>
+      <div class="insights-grid">
+        <div class="insight-card">
+          <div class="insight-icon">🏆</div>
+          <div class="insight-body">
+            <div class="insight-label">Highest Spending</div>
+            <div class="insight-value">Groceries</div>
+            <div class="insight-sub">R1,200 this month</div>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">📊</div>
+          <div class="insight-body">
+            <div class="insight-label">Monthly Comparison</div>
+            <div class="insight-value positive">+R4,500</div>
+            <div class="insight-sub">More income than last month</div>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">💰</div>
+          <div class="insight-body">
+            <div class="insight-label">Savings Rate</div>
+            <div class="insight-value">61%</div>
+            <div class="insight-sub">Of income saved this month</div>
+          </div>
+        </div>
+        <div class="insight-card">
+          <div class="insight-icon">⚠️</div>
+          <div class="insight-body">
+            <div class="insight-label">Observation</div>
+            <div class="insight-value">On track</div>
+            <div class="insight-sub">Expenses down 4% vs last month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart + Doughnut + Accounts -->
+    <div class="content-grid">
+      <div class="panel">
+        <div class="panel-title">Yearly Financial Overview <span>2026</span></div>
+        <canvas id="yearlyChart" height="110"></canvas>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:16px;">
+
+       
+
+        <!-- Account Summary -->
+        <div class="panel">
+          <div class="panel-title">Account Summary</div>
+          <div class="account-item">
+            <div class="account-left">
+              <div class="account-dot" style="background:#1a56ff"></div>
+              <div><div class="account-name-bold">Main Account</div><div class="account-name">Cheque</div></div>
+            </div>
+            <div class="account-amt">R20,000</div>
+          </div>
+          <div class="account-item">
+            <div class="account-left">
+              <div class="account-dot" style="background:#00e5a0"></div>
+              <div><div class="account-name-bold">Savings</div><div class="account-name">Fixed</div></div>
+            </div>
+            <div class="account-amt">R35,000</div>
+          </div>
+          <div class="account-item">
+            <div class="account-left">
+              <div class="account-dot" style="background:#a78bfa"></div>
+              <div><div class="account-name-bold">Investments</div><div class="account-name">Portfolio</div></div>
+            </div>
+            <div class="account-amt">R42,000</div>
+          </div>
+          <div class="account-item">
+            <div class="account-left">
+              <div class="account-dot" style="background:#ff4d6d"></div>
+              <div><div class="account-name-bold">Credit</div><div class="account-name">Card</div></div>
+            </div>
+            <div class="account-amt neg">R-8,000</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="transactions-panel">
+      <div class="panel-title">
+        Recent Transactions <span>This month</span>
+        <button class="admin-only add-tx-btn" onclick="toggleForm()">+ Add Transaction</button>
+      </div>
+
+      <!-- Admin only: add transaction form -->
+      <div class="admin-only add-tx-form" id="add-tx-form" style="display:none;">
+        <input type="date" id="tx-date">
+        <input type="text" id="tx-desc" placeholder="Description">
+        <input type="text" id="tx-amount" placeholder="e.g. +25000 or -1200">
+        <button onclick="addTransaction()">Add</button>
+      </div>
+
+      <!-- Filter buttons -->
+      <div class="tx-filters">
+        <button class="filter-btn active" onclick="filterTx('all', this)">All</button>
+        <button class="filter-btn" onclick="filterTx('income', this)">Income</button>
+        <button class="filter-btn" onclick="filterTx('expense', this)">Expenses</button>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody id="tx-tbody">
+          <tr data-type="income">
+            <td class="tx-date">Apr 01</td>
+            <td><div class="tx-desc"><span class="tx-type tx-green">💼</span> Salary</div></td>
+            <td><span class="status-dot"></span><span class="status-text">Completed</span></td>
+            <td class="positive">+R25,000</td>
+          </tr>
+          <tr data-type="expense">
+            <td class="tx-date">Apr 03</td>
+            <td><div class="tx-desc"><span class="tx-type tx-red">🛒</span> Groceries</div></td>
+            <td><span class="status-dot"></span><span class="status-text">Completed</span></td>
+            <td class="negative">-R1,200</td>
+          </tr>
+          <tr data-type="expense">
+            <td class="tx-date">Apr 05</td>
+            <td><div class="tx-desc"><span class="tx-type tx-purple">🚌</span> Transport</div></td>
+            <td><span class="status-dot"></span><span class="status-text">Completed</span></td>
+            <td class="negative">-R500</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script src="chart.umd.min.js"></script>
+  <script>
+
+    // ── Yearly line chart ──
+    new Chart(document.getElementById('yearlyChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+        datasets: [
+          {
+            label: 'Balance',
+            data: [10000,15000,18000,22000,26000,30000,35000,40000,48000,55000,62000,70000],
+            borderColor: '#1a56ff',
+            backgroundColor: 'rgba(26,86,255,0.08)',
+            borderWidth: 2.5,
+            fill: true, tension: 0.4,
+            pointBackgroundColor: '#1a56ff',
+            pointRadius: 3, pointHoverRadius: 6
+          },
+          {
+            label: 'Expenses',
+            data: [5000,6200,7100,8000,7500,9000,8200,10000,9500,11000,10200,12000],
+            borderColor: '#ff4d6d',
+            backgroundColor: 'rgba(255,77,109,0.05)',
+            borderWidth: 2,
+            fill: true, tension: 0.4,
+            pointBackgroundColor: '#ff4d6d',
+            pointRadius: 3, pointHoverRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { display: true, labels: { color: '#8892aa', font: { size: 12 }, boxWidth: 12, padding: 20 } } },
+        scales: {
+          x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8892aa', font: { size: 11 } } },
+          y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#8892aa', font: { size: 11 }, callback: v => 'R' + (v/1000) + 'k' } }
+        }
+      }
+    });
+
+    // ── Role switcher ──
+    function switchRole(role) {
+      const adminEls = document.querySelectorAll('.admin-only');
+      const roleLabel = document.getElementById('role-label');
+      if (role === 'admin') {
+        adminEls.forEach(el => el.style.display = '');
+        roleLabel.textContent = 'Admin';
+        roleLabel.style.color = '#00e5a0';
+      } else {
+        adminEls.forEach(el => el.style.display = 'none');
+        document.getElementById('add-tx-form').style.display = 'none';
+        roleLabel.textContent = 'Viewer';
+        roleLabel.style.color = '#8892aa';
+      }
+    }
+
+    // ── Toggle add form ──
+    function toggleForm() {
+      const form = document.getElementById('add-tx-form');
+      form.style.display = form.style.display === 'none' ? 'flex' : 'none';
+    }
+
+    // ── Add transaction ──
+    function addTransaction() {
+      const date = document.getElementById('tx-date').value;
+      const desc = document.getElementById('tx-desc').value;
+      const amount = document.getElementById('tx-amount').value;
+      if (!date || !desc || !amount) return alert('Please fill in all fields.');
+      const isIncome = amount.startsWith('+');
+      const row = document.createElement('tr');
+      row.setAttribute('data-type', isIncome ? 'income' : 'expense');
+      row.innerHTML = `
+        <td class="tx-date">${date}</td>
+        <td><div class="tx-desc"><span class="tx-type ${isIncome ? 'tx-green' : 'tx-red'}">${isIncome ? '💰' : '💸'}</span> ${desc}</div></td>
+        <td><span class="status-dot"></span><span class="status-text">Completed</span></td>
+        <td class="${isIncome ? 'positive' : 'negative'}">R${amount}</td>
+      `;
+      document.getElementById('tx-tbody').prepend(row);
+      document.getElementById('tx-date').value = '';
+      document.getElementById('tx-desc').value = '';
+      document.getElementById('tx-amount').value = '';
+    }
+
+    // ── Filter transactions ──
+    function filterTx(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#tx-tbody tr').forEach(row => {
+        row.style.display = (type === 'all' || row.dataset.type === type) ? '' : 'none';
+      });
+    }
+
+  </script>
+</body>
+</html>
